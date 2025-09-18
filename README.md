@@ -1,1 +1,45 @@
 # my-terraform-btp
+
+start Docker on the machine 
+add VSCode extensions "Terraform" and "Dev container"
+
+clone the repo
+add a devcontainer.env file under .devcontainer folder with :
+BTP_USERNAME=<>
+BTP_PASSWORD=<>
+CF_USER=<>
+CF_PASSWORD=<>
+
+in command pallet "reopen in dev container" 
+then open folder "home/vscode" 
+put in the container the two BTP and Cloud Foundry folders 
+
+then in  a terminal entre : cd 
+in order to be at the root of container 
+entre BTP cd BTP 
+
+ensure BTP global account in empty (no subbaccount)
+
+replace the provider with the last version : https://registry.terraform.io/providers/SAP/btp/latest/docs
+
+replace in the tfvars file the correct subdomain
+then in the console
+terraform init
+terraform fmt
+terraform validate
+terraform plan
+terraform apply
+
+then run 
+terraform outputs 
+
+entre CloudFoundry cd CloudFoundry 
+replace the provider with the last version : https://registry.terraform.io/providers/cloudfoundry/cloudfoundry/latest/docs
+
+replace in the tfvars file the correct outputs infos
+then in the console
+terraform init
+terraform fmt
+terraform validate
+terraform plan
+terraform apply
