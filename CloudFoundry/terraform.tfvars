@@ -1,0 +1,5 @@
+cf_api_url         = "https://api.cf.us10-001.hana.ondemand.com"
+cf_org_id          = "73bce96c-39aa-45b4-a1a6-a3c076094a03"
+cf_space_manager   = "ambremontemont@gmail.com"
+cf_space_developer = "ambremontemont@gmail.com"
+subaccount_url     = "https://account.hanatrial.ondemand.com/trial/#/globalaccount/e9e1230a-55a8-456d-8a01-cc3c37449e99/subaccount/8c346318-4eca-4df9-ba9d-5a550d803b2d"
