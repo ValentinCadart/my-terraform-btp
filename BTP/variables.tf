@@ -6,7 +6,7 @@ variable "globalaccount" {
 variable "project_name" {
   description = "Name of the project"
   type        = string
-  default     = "Project ABC"
+  default     = "Project Trial"
 }
 
 variable "subaccount_region" {
@@ -48,5 +48,17 @@ variable "cf_landscape_label" {
 variable "subaccount_emergency_admins" {
   type        = list(string)
   description = "List of emergency admins for the SAP BTP subaccount"
+  default     = []
+}
+
+variable "subaccount_administrators" {
+  type        = list(string)
+  description = "List of administrators for the SAP BTP subaccount"
+  default     = []
+}
+
+variable "subaccount_developers" {
+  type        = list(string)
+  description = "List of developers for the SAP BTP subaccount"
   default     = []
 }

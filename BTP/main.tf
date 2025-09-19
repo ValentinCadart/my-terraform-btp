@@ -30,6 +30,7 @@ module "srvc_baseline" {
 data "btp_subaccount_environments" "all" {
   subaccount_id = btp_subaccount.project_subaccount.id
 }
+
 resource "terraform_data" "cf_landscape_label" {
   input = length(var.cf_landscape_label) > 0 ? var.cf_landscape_label : [for env in data.btp_subaccount_environments.all.values : env if env.service_name == "cloudfoundry" && env.environment_type == "cloudfoundry"][0].landscape_label
 }
@@ -46,9 +47,93 @@ resource "btp_subaccount_environment_instance" "cloudfoundry" {
   })
 }
 
+# -------------------------------------------------------------------------------------------------- emergency_administrators
+
 resource "btp_subaccount_role_collection_assignment" "emergency_adminitrators" {
   for_each             = toset(var.subaccount_emergency_admins)
   subaccount_id        = btp_subaccount.project_subaccount.id
   role_collection_name = "Subaccount Administrator"
   user_name            = each.value
 }
+
+# -------------------------------------------------------------------------------------------------- administrators
+
+resource "btp_subaccount_role_collection_assignment" "administrators_subaccount_administrator" {
+  for_each             = toset(var.subaccount_administrators)
+  subaccount_id        = btp_subaccount.project_subaccount.id
+  role_collection_name = "Subaccount Administrator"
+  user_name            = each.value
+}
+
+resource "btp_subaccount_role_collection_assignment" "administrators_subaccount_service_administrator" {
+  for_each             = toset(var.subaccount_administrators)
+  subaccount_id        = btp_subaccount.project_subaccount.id
+  role_collection_name = "Subaccount Service Administrator"
+  user_name            = each.value
+}
+
+resource "btp_subaccount_role_collection_assignment" "administrators_cloud_connector_administrator" {
+  for_each             = toset(var.subaccount_administrators)
+  subaccount_id        = btp_subaccount.project_subaccount.id
+  role_collection_name = "Cloud Connector Administrator"
+  user_name            = each.value
+}
+
+resource "btp_subaccount_role_collection_assignment" "administrators_connectivity_and_destination_administrator" {
+  for_each             = toset(var.subaccount_administrators)
+  subaccount_id        = btp_subaccount.project_subaccount.id
+  role_collection_name = "Connectivity and Destination Administrator"
+  user_name            = each.value
+}
+
+resource "btp_subaccount_role_collection_assignment" "administrators_destination_administrator" {
+  for_each             = toset(var.subaccount_administrators)
+  subaccount_id        = btp_subaccount.project_subaccount.id
+  role_collection_name = "Destination Administrator"
+  user_name            = each.value
+}
+
+resource "btp_subaccount_role_collection_assignment" "administrators_business_application_studio_administrator" {
+  for_each             = toset(var.subaccount_administrators)
+  subaccount_id        = btp_subaccount.project_subaccount.id
+  role_collection_name = "Business_Application_Studio_Administrator"
+  user_name            = each.value
+}
+
+resource "btp_subaccount_role_collection_assignment" "administrators_sap_hana_cloud_administrator" {
+  for_each             = toset(var.subaccount_administrators)
+  subaccount_id        = btp_subaccount.project_subaccount.id
+  role_collection_name = "SAP HANA Cloud Administrator"
+  user_name            = each.value
+}
+
+resource "btp_subaccount_role_collection_assignment" "administrators_sap_hana_cloud_security_administrator" {
+  for_each             = toset(var.subaccount_administrators)
+  subaccount_id        = btp_subaccount.project_subaccount.id
+  role_collection_name = "SAP HANA Cloud Security Administrator"
+  user_name            = each.value
+}
+
+# -------------------------------------------------------------------------------------------------- developers
+
+resource "btp_subaccount_role_collection_assignment" "developers_subaccount_viewer" {
+  for_each             = toset(var.subaccount_developers)
+  subaccount_id        = btp_subaccount.project_subaccount.id
+  role_collection_name = "Subaccount Viewer"
+  user_name            = each.value
+}
+
+resource "btp_subaccount_role_collection_assignment" "developers_business_application_studio_developer" {
+  for_each             = toset(var.subaccount_developers)
+  subaccount_id        = btp_subaccount.project_subaccount.id
+  role_collection_name = "Business_Application_Studio_Developer"
+  user_name            = each.value
+}
+
+resource "btp_subaccount_role_collection_assignment" "developers_sap_hana_cloud_viewer" {
+  for_each             = toset(var.subaccount_developers)
+  subaccount_id        = btp_subaccount.project_subaccount.id
+  role_collection_name = "SAP HANA Cloud Viewer"
+  user_name            = each.value
+}
+ 

@@ -10,12 +10,15 @@ BTP_PASSWORD=<>
 CF_USER=<>
 CF_PASSWORD=<>
 
-in command pallet "reopen in dev container" 
-then open folder "home/vscode" 
+Chose "reopen in dev container" -- with env configuration 
+then file > add folder to the workspace "home/vscode" 
+
 put in the container the two BTP and Cloud Foundry folders 
 
 then in  a terminal entre : cd 
 in order to be at the root of container 
+
+then ls to see the 2 folders
 entre BTP cd BTP 
 
 ensure BTP global account in empty (no subbaccount)
