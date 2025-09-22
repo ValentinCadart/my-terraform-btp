@@ -46,3 +46,15 @@ terraform fmt
 terraform validate
 terraform plan
 terraform apply
+
+
+--------------------
+
+all in infrasturucture to launch
+TODO : 
+- Better way to pass variable between modules 
+- Check if hana instance is mapped to Cloud Foundry
+- Config Cloud FOundry Org memory limit
+- Trust with IAS to setup BWZ
+- Rewrite clean readme.me
+- Timeout creation instance hana 

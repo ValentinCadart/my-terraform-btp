@@ -72,3 +72,32 @@ resource "btp_subaccount_subscription" "hana_cloud_tools_trial_tools" {
   plan_name     = "tools"
   depends_on    = [btp_subaccount_entitlement.hana_cloud_tools_trial_tools]
 }
+
+data "btp_subaccount_service_plan" "hana_cloud_trial_hana" {
+  subaccount_id = var.subaccount_id
+  name          = "hana"
+  offering_name = "hana-cloud-trial"
+  depends_on    = [btp_subaccount_entitlement.hana_cloud_trial_hana]
+}
+
+resource "btp_subaccount_service_instance" "hana_cloud_trial_hana" {
+  subaccount_id   = var.subaccount_id
+  serviceplan_id  = data.btp_subaccount_service_plan.hana_cloud_trial_hana.id
+  name            = "hana-db"
+  parameters      = jsonencode({
+                    data = {
+                      memory = 16
+                      storage = 80
+                      vcpu = 1
+                    # administrator = "DBADMIN"
+                      systempassword = "Hana1234"
+                      whitelistIPs = ["0.0.0.0/0"]
+                      databaseMappings = [
+                        {
+                          organization_guid = "your-cf-org-id"
+                          space_guid        = "your-space-guid"
+                        }
+                      ]
+                    }
+                  })
+}

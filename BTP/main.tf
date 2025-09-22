@@ -136,4 +136,3 @@ resource "btp_subaccount_role_collection_assignment" "developers_sap_hana_cloud_
   role_collection_name = "SAP HANA Cloud Viewer"
   user_name            = each.value
 }
- 

@@ -40,3 +40,12 @@ variable "subaccount_url" {
   description = "The SAP BTP subaccount URL"
   type        = string
 }
+
+variable "database_mappings" {
+  description = "The database mapping for the SAP HANA Cloud instance"
+  type = list(object({
+    organization_guid = string
+    space_guid        = string
+  }))
+  default = null
+}
