@@ -18,4 +18,9 @@ resource "btp_subaccount_service_instance" "hana_cloud_trial_hana" {
                       ]
                     }
                   })
+  timeouts = {
+    create = "1h"
+    update = "1h"
+    delete = "20m"
+  }
 }
