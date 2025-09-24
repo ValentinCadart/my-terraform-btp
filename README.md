@@ -1,60 +1,107 @@
-# my-terraform-btp
 
-start Docker on the machine 
-add VSCode extensions "Terraform" and "Dev container"
+# Manage SAP BTP Trial Account with Terraform
 
-clone the repo
-add a devcontainer.env file under .devcontainer folder with :
-BTP_USERNAME=<>
-BTP_PASSWORD=<>
-CF_USER=<>
-CF_PASSWORD=<>
+[![SAPBTP][SAPBTP]][SAPBTP-url] &emsp; [![Terraform][Terraform]][Terraform-url] &emsp; [![Docker][Docker]][Docker-url] 
 
-Chose "reopen in dev container" -- with env configuration 
-then file > add folder to the workspace "home/vscode" 
 
-put in the container the two BTP and Cloud Foundry folders 
+This project provides an automated approach to creating, configuring, and maintaining SAP BTP trial account using Terraform.
+It leverages Dev Containers for a consistent development environment, Docker for isolation, and latest Terraform providers to manage SAP BTP and Cloud Foundry resources efficiently.
 
-then in  a terminal entre : cd 
-in order to be at the root of container 
+## Prerequisites
+- Docker is installed and running on your machine
+- VS Code is installed with the following extensions:
+  - [Terraform](https://marketplace.visualstudio.com/items?itemName=HashiCorp.terraform)  
+  - [Dev Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)  
 
-then ls to see the 2 folders
-entre BTP cd BTP 
+## Setup Instructions  
 
-ensure BTP global account in empty (no subbaccount)
+### Clone the repository
+```bash
+git clone https://github.com/ValentinCadart/my-terraform-btp.git
+cd my-terraform-btp
+```
 
-replace the provider with the last version : https://registry.terraform.io/providers/SAP/btp/latest/docs
+### Create devcontainer.env
+Inside the `.devcontainer` folder, add a file named `devcontainer.env` with the following variables:  
 
-replace in the tfvars file the correct subdomain
-then in the console
+```
+BTP_USERNAME=<your-btp-username>
+BTP_PASSWORD=<your-btp-password>
+CF_USER=<your-cf-username>
+CF_PASSWORD=<your-cf-password>
+```
+
+### Launch the Dev Container  
+
+1. In VS Code, choose `Reopen in Dev Container`.  
+2. After the container starts, go to `File > Add Folder to Workspace` and select `/home/vscode`.  
+3. Copy the `/Infrastructure` folders into the container.  
+
+### Navigate to Root  
+In the terminal inside the container, run:  
+```bash
+cd
+```
+This ensures you are at the container root.
+
+### Update Providers version
+
+Update the version in each provider file to the latest release:  
+- [SAP BTP Provider](https://registry.terraform.io/providers/SAP/btp/latest/docs)  
+- [Cloud Foundry Provider](https://registry.terraform.io/providers/cloudfoundry/cloudfoundry/latest/docs)  
+
+### Set Up Your Variables
+
+Update the `terraform.tfvars` file with your personal parameters.
+
+## Run Terraform  
+
+> For initial creation ensure your BTP Global Account is empty (no subaccounts).  
+
+
+Initialize the Terraform project and download provider plugins:
+```bash
 terraform init
+```
+
+Format Terraform files for consistent style:
+```bash
 terraform fmt
+```
+
+Validate the configuration for syntax and structure:
+```bash
 terraform validate
+```
+
+Preview the changes Terraform will make:
+```bash
 terraform plan
+```
+
+Apply the configuration to create/update infrastructure:
+```bash
 terraform apply
+```
 
-then run 
-terraform outputs 
+Optionally, display output values from the Terraform state:  
+```bash
+terraform output
+```
 
-entre CloudFoundry cd CloudFoundry 
-replace the provider with the last version : https://registry.terraform.io/providers/cloudfoundry/cloudfoundry/latest/docs
+---
 
-replace in the tfvars file the correct outputs infos
-then in the console
-terraform init
-terraform fmt
-terraform validate
-terraform plan
-terraform apply
+## TODOs  
+- Improve variable handling between Terraform modules
+- Configure memory limits for the Cloud Foundry Org
+- Set up IAS trust to enable subscription to SAP Build Work Zone
 
-
---------------------
-
-all in infrasturucture to launch
-TODO : 
-- Better way to pass variable between modules 
-- Check if hana instance is mapped to Cloud Foundry
-- Config Cloud FOundry Org memory limit
-- Trust with IAS to setup BWZ
-- Rewrite clean readme.me
-- Timeout creation instance hana 
+<!-- MARKDOWN LINKS & IMAGES -->
+<!-- https://www.markdownguide.org/basic-syntax/#reference-style-links -->
+<!-- https://simpleicons.org/ -->
+[SAPBTP]: https://img.shields.io/badge/SAP%20BTP%20-0FAAFF?style=for-the-badge&logo=sap&logoColor=white  
+[SAPBTP-url]: https://www.sap.com/france/products/technology-platform.html
+[Terraform]: https://img.shields.io/badge/Terraform-844FBA?style=for-the-badge&logo=terraform&logoColor=white
+[Terraform-url]: https://developer.hashicorp.com/terraform
+[Docker]: https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white
+[Docker-url]: https://www.docker.com/
