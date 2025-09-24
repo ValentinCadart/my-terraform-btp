@@ -1,9 +1,11 @@
-globalaccount               = "cf68c50dtrial-ga"
-subaccount_emergency_admins = ["ambremontemont@gmail.com"]
-subaccount_administrators   = ["ambremontemont@gmail.com"]
-subaccount_developers       = ["cadartv@gmail.com"]
+globalaccount               = "<your-global-account>"
+subaccount_emergency_admins = ["<emergency-admin-email>"]
+subaccount_administrators   = ["<admin-email>"]
+subaccount_developers       = ["<developer-email>"]
 
-cf_api_url         = "https://api.cf.us10-001.hana.ondemand.com"
-cf_space_manager   = "ambremontemont@gmail.com"
-cf_space_developer = "ambremontemont@gmail.com"
-subaccount_url     = ""
+cf_api_url         = "<your-cf-api-url>"
+cf_space_manager   = "<space-manager-email>"
+cf_space_developer = "<space-developer-email>"
+subaccount_url     = "<subaccount-url>"
+
+hana_password = "<hana-password>"

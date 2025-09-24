@@ -42,3 +42,9 @@ variable "cf_space_developer" {
   type        = string
   sensitive   = true
 }
+
+variable "hana_password" {
+  description = "The Hana DB instance admin password"
+  type        = string
+  sensitive   = true
+}

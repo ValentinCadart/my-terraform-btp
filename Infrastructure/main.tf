@@ -19,6 +19,7 @@ module "cf" {
 module "hana" {
   source        = "./modules/hana"
   hana_id       = module.btp.hana_id
+  hana_password = var.hana_password
   subaccount_id = module.btp.subaccount_id
   cf_org_id     = module.btp.cf_org_id
   cf_space_id   = module.cf.cf_space_id
