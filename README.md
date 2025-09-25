@@ -7,6 +7,8 @@
 This project provides an automated approach to creating, configuring, and maintaining SAP BTP trial account using Terraform.
 It leverages Dev Containers for a consistent development environment, Docker for isolation, and latest Terraform providers to manage SAP BTP and Cloud Foundry resources efficiently.
 
+This project serves as a hands-on exercise after completing the Learning Journey: [Getting Started with Terraform on SAP BTP](https://learning.sap.com/learning-journeys/getting-started-with-terraform-on-sap-btp)
+
 ## Prerequisites
 - Docker is installed and running on your machine
 - VS Code is installed with the following extensions:
@@ -56,6 +58,7 @@ Update the `terraform.tfvars` file with your personal parameters.
 
 ## Run Terraform  
 
+> [!IMPORTANT] 
 > For initial creation ensure your BTP Global Account is empty (no subaccounts).  
 
 
@@ -93,7 +96,7 @@ terraform output
 
 ## TODOs  
 - Improve variable handling between Terraform modules
-- Configure memory limits for the Cloud Foundry Org
+- Configure memory limits for the Cloud Foundry Org - [SAP Community Q&A](https://community.sap.com/t5/technology-q-a/how-to-set-the-org-memory-limit-for-a-cloud-foundry-instance-via-terraform/qaq-p/14225206)
 - Set up IAS trust to enable subscription to SAP Build Work Zone
 
 <!-- MARKDOWN LINKS & IMAGES -->
