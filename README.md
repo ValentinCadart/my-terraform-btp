@@ -4,10 +4,13 @@
 [![SAPBTP][SAPBTP]][SAPBTP-url] &emsp; [![Terraform][Terraform]][Terraform-url] &emsp; [![Docker][Docker]][Docker-url] 
 
 
-This project provides an automated approach to creating, configuring, and maintaining SAP BTP trial account using Terraform.
+This project provides an automated approach to manage SAP BTP trial account using Terraform.
 It leverages Dev Containers for a consistent development environment, Docker for isolation, and latest Terraform providers to manage SAP BTP and Cloud Foundry resources efficiently.
 
 This project serves as a hands-on exercise after completing the Learning Journey: [Getting Started with Terraform on SAP BTP](https://learning.sap.com/learning-journeys/getting-started-with-terraform-on-sap-btp)
+
+> [!IMPORTANT] 
+> I was able to create a Cloud Foundry environment with an organization on an SAP BTP trial account using Terraform. However, I’m unable to provision memory to it. As a result, the project cannot currently be used to manage a trial account with Terraform in a functional way. If you have a solution to this issue, feel free to share it in the related [SAP Community Q&A thread](https://community.sap.com/t5/technology-q-a/how-to-set-the-org-memory-limit-for-a-cloud-foundry-instance-via-terraform/qaq-p/14225206). Otherwise, if this is a known limitation of trial accounts when using Terraform, a confirmation would be helpful.
 
 ## Prerequisites
 - Docker is installed and running on your machine
