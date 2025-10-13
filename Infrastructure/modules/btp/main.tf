@@ -106,6 +106,13 @@ resource "terraform_data" "cf_landscape_label" {
   input = length(var.cf_landscape_label) > 0 ? var.cf_landscape_label : [for env in data.btp_subaccount_environments.all.values : env if env.service_name == "cloudfoundry" && env.environment_type == "cloudfoundry"][0].landscape_label
 }
 
+resource "btp_subaccount_entitlement" "cf_memory" {
+  subaccount_id = btp_subaccount.project_subaccount.id 
+  service_name  = "APPLICATION_RUNTIME"
+  plan_name     = "MEMORY"
+  amount        = 4
+}
+
 resource "btp_subaccount_environment_instance" "cloudfoundry" {
   subaccount_id    = btp_subaccount.project_subaccount.id
   name             = local.subaccount_cf_org
@@ -115,8 +122,8 @@ resource "btp_subaccount_environment_instance" "cloudfoundry" {
   landscape_label  = terraform_data.cf_landscape_label.output
   parameters = jsonencode({
     instance_name = local.subaccount_cf_org
-    # NOT WORKING memory_limit  = 4096
   })
+  depends_on       = [btp_subaccount_entitlement.cf_memory]
 }
 
 # Role assignment

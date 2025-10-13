@@ -9,9 +9,6 @@ It leverages Dev Containers for a consistent development environment, Docker for
 
 This project serves as a hands-on exercise after completing the Learning Journey: [Getting Started with Terraform on SAP BTP](https://learning.sap.com/learning-journeys/getting-started-with-terraform-on-sap-btp)
 
-> [!IMPORTANT] 
-> I was able to create a Cloud Foundry environment with an organization on an SAP BTP trial account using Terraform. However, I’m unable to provision memory to it. As a result, the project cannot currently be used to manage a trial account with Terraform in a functional way. If you have a solution to this issue, feel free to share it in the related [SAP Community Q&A thread](https://community.sap.com/t5/technology-q-a/how-to-set-the-org-memory-limit-for-a-cloud-foundry-instance-via-terraform/qaq-p/14225206). Otherwise, if this is a known limitation of trial accounts when using Terraform, a confirmation would be helpful.
-
 ## Prerequisites
 - Docker is installed and running on your machine
 - VS Code is installed with the following extensions:
@@ -98,8 +95,6 @@ terraform output
 ---
 
 ## TODOs  
-- Improve variable handling between Terraform modules
-- Configure memory limits for the Cloud Foundry Org - [SAP Community Q&A](https://community.sap.com/t5/technology-q-a/how-to-set-the-org-memory-limit-for-a-cloud-foundry-instance-via-terraform/qaq-p/14225206)
 - Set up IAS trust to enable subscription to SAP Build Work Zone
 
 <!-- MARKDOWN LINKS & IMAGES -->
