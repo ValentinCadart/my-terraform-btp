@@ -40,27 +40,27 @@ resource "btp_subaccount_entitlement" "cloud_identity_services_identity_applicat
   plan_name     = "application"
 }
 
-resource "btp_subaccount_entitlement" "hana_cloud_trial_connection" {
+resource "btp_subaccount_entitlement" "hana_cloud_connection_free" {
   subaccount_id = btp_subaccount.project_subaccount.id
-  service_name  = "hana-cloud-trial"
-  plan_name     = "hana-cloud-connection"
+  service_name  = "hana-cloud"
+  plan_name     = "hana-cloud-connection-free"
 }
 
- resource "btp_subaccount_entitlement" "hana_cloud_trial_hana" {
+ resource "btp_subaccount_entitlement" "hana_cloud_hana_free" {
   subaccount_id = btp_subaccount.project_subaccount.id
-  service_name  = "hana-cloud-trial"
-  plan_name     = "hana"
+  service_name  = "hana-cloud"
+  plan_name     = "hana-free"
 }
 
- resource "btp_subaccount_entitlement" "hana_cloud_trial_relational_data_lake" {
+ resource "btp_subaccount_entitlement" "hana_cloud_relational_data_lake_free" {
   subaccount_id = btp_subaccount.project_subaccount.id
-  service_name  = "hana-cloud-trial"
-  plan_name     = "relational-data-lake"
+  service_name  = "hana-cloud"
+  plan_name     = "relational-data-lake-free"
 }
 
-resource "btp_subaccount_entitlement" "hana_cloud_tools_trial_tools" {
+resource "btp_subaccount_entitlement" "hana_cloud_tools_tools" {
   subaccount_id = btp_subaccount.project_subaccount.id
-  service_name  = "hana-cloud-tools-trial"
+  service_name  = "hana-cloud-tools"
   plan_name     = "tools"
 }
 
@@ -80,20 +80,20 @@ resource "btp_subaccount_subscription" "cloud_identity_services_onboarding_defau
   depends_on    = [btp_subaccount_entitlement.cloud_identity_services_onboarding_default]
 }
 
-resource "btp_subaccount_subscription" "hana_cloud_tools_trial_tools" {
+resource "btp_subaccount_subscription" "hana_cloud_tools_tools" {
   subaccount_id = btp_subaccount.project_subaccount.id
-  app_name      = "hana-cloud-tools-trial"
+  app_name      = "hana-cloud-tools"
   plan_name     = "tools"
-  depends_on    = [btp_subaccount_entitlement.hana_cloud_tools_trial_tools]
+  depends_on    = [btp_subaccount_entitlement.hana_cloud_tools_tools]
 }
 
 # Service plan
 
-data "btp_subaccount_service_plan" "hana_cloud_trial_hana" {
+data "btp_subaccount_service_plan" "hana_cloud_hana_free" {
   subaccount_id = btp_subaccount.project_subaccount.id
-  name          = "hana"
-  offering_name = "hana-cloud-trial"
-  depends_on    = [btp_subaccount_entitlement.hana_cloud_trial_hana]
+  name          = "hana-free"
+  offering_name = "hana-cloud"
+  depends_on    = [btp_subaccount_entitlement.hana_cloud_hana_free]
 }
 
 # Environment
@@ -187,7 +187,7 @@ resource "btp_subaccount_role_collection_assignment" "administrators_sap_hana_cl
   subaccount_id        = btp_subaccount.project_subaccount.id
   role_collection_name = "SAP HANA Cloud Administrator"
   user_name            = each.value
-  depends_on           = [btp_subaccount_subscription.hana_cloud_tools_trial_tools]
+  depends_on           = [btp_subaccount_subscription.hana_cloud_tools_tools]
 }
 
 resource "btp_subaccount_role_collection_assignment" "administrators_sap_hana_cloud_security_administrator" {
@@ -195,7 +195,7 @@ resource "btp_subaccount_role_collection_assignment" "administrators_sap_hana_cl
   subaccount_id        = btp_subaccount.project_subaccount.id
   role_collection_name = "SAP HANA Cloud Security Administrator"
   user_name            = each.value
-  depends_on           = [btp_subaccount_subscription.hana_cloud_tools_trial_tools]
+  depends_on           = [btp_subaccount_subscription.hana_cloud_tools_tools]
 }
 
 # -------------------------------------------------------------------------------------------------- developers
@@ -220,5 +220,5 @@ resource "btp_subaccount_role_collection_assignment" "developers_sap_hana_cloud_
   subaccount_id        = btp_subaccount.project_subaccount.id
   role_collection_name = "SAP HANA Cloud Viewer"
   user_name            = each.value
-  depends_on           = [btp_subaccount_subscription.hana_cloud_tools_trial_tools]
+  depends_on           = [btp_subaccount_subscription.hana_cloud_tools_tools]
 }

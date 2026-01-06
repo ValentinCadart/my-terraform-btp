@@ -24,6 +24,6 @@ output "subaccount_url" {
 }
 
 output "hana_id" {
-  value       = data.btp_subaccount_service_plan.hana_cloud_trial_hana.id
+  value       = data.btp_subaccount_service_plan.hana_cloud_hana_free.id
   description = "The HANA ID"
 }
